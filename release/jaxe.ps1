@@ -586,6 +586,7 @@ function Get-Launch($hw, $s) {
     # Shared with F10's display mode line (live), through the settings file: whichever side changed last.
     $game['display_mode'] = Get-GameDisplay $s.Window
     $e.JAXE_CONTROLS = switch ($s.Controls) { 'Mouse and keyboard' { 'mnk' } 'Controller only' { 'pad' } default { 'auto' } }
+    if ($s.Controls -eq 'Steam Controller Support') { $e.JAXE_INPUT_BACKEND = 'steam-controller-support' }
     # Controller only: the native mouse and keyboard (aim, map, menus, key prompts) off as well.
     if ($s.Controls -eq 'Controller only') { $e.JAXE_MNK = 0 }
     # Auto follows physical input unless Mouse and keyboard pins key caps.
@@ -5697,7 +5698,7 @@ $help = @{
     Multiplayer    = "sixm online multiplayer (third-party, GPL-3.0; downloaded once). On: in free roam its server browser opens by itself, or press F7 (controller: RB + d-pad up). Up/Down choose, Enter joins, R refreshes. F8 opens its console (it also toggles the car camera's auto-center). Story missions are off while it is on (console: story on). The mod menu (VISE) is not loaded while it is on (the two together crash at start).`nTools > Update Multiplayer gets its newest version. Needs System > Mods On. Off: not loaded."
     DepthOfField   = "The game's depth of field (the background or foreground blurred around what is in focus, in aiming, cutscenes and the phone camera). Off by default: everything sharp. Changing it rebuilds a few shaders once (seconds)."
     Window         = "Borderless: fills the screen without changing the display mode (best with Alt+Tab). Fullscreen: takes the display. Windowed: a normal window.`nBorderless (No Signal fix): only for 240Hz+ monitors that go black ('No Signal') in the game: keeps Windows composing the picture (a little less smooth)."
-    Controls       = "Auto: mouse and keyboard with 1:1 aim until a controller is used. Mouse and keyboard: always. Controller only: mouse and keyboard off.`nF10 > Controls rebinds keys in the game."
+    Controls       = "Auto: mouse and keyboard with 1:1 aim until a controller is used. Mouse and keyboard: always. Controller only: mouse and keyboard off. Steam Controller Support: read the Steam Input API action layout; Steam must be running.`nF10 > Controls rebinds keys in the game."
     Overlay        = "Shows the F9 performance overlay from the start (frame rate, upscaler, frame generation, RT, Anti-Lag, memory). F9 toggles it in the game either way."
     OverlayCorner  = "Which corner of the screen the F9 performance overlay sits in."
     Compile        = "A shader met for the first time while playing.`nSmooth (default): no waits; things can pop in late, a rare one-time effect (face, hair) may look wrong until redone.`nComplete: the game waits for it: nothing missing, but it stutters until every shader is compiled (Tools > Compile Shaders first)."
@@ -9122,7 +9123,7 @@ Add-Choice $sec 'UI scale' 'UiScale' @('Auto', '75%', '85%', '100%', '115%', '12
 Add-Choice $sec 'Auto-hide help bar' 'AutoHideHelp' @('Off', 'On')
 $sec = New-UiSection $pSy 'Game window and input'
 Add-Choice $sec 'Window' 'Window' @('Borderless', 'Fullscreen', 'Windowed', 'Borderless (No Signal fix)')
-Add-Choice $sec 'Controls' 'Controls' @('Auto', 'Mouse and keyboard', 'Controller only')
+Add-Choice $sec 'Controls' 'Controls' @('Auto', 'Mouse and keyboard', 'Controller only', 'Steam Controller Support')
 Add-Choice $sec 'Button icons' 'Prompts' @('Auto', 'Keyboard', 'PlayStation', 'Xbox')
 Add-Choice $sec 'First-person view' 'FirstPerson' @('Off', 'On')
 Add-Choice $sec 'F9 overlay at start' 'Overlay' @('Off', 'On')
